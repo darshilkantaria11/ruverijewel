@@ -86,11 +86,11 @@ export default function CustomerTestimonials() {
           <div className="flex justify-center">
             <div className="relative w-[320px] h-[420px] lg:w-[360px] lg:h-[440px] overflow-hidden">
               <Image
-                src="/jewelry/h1.JPG"
+                src="/optimized/h1.webp"
                 alt="Customer"
                 fill
+                sizes="(max-width: 1024px) 320px, 360px"
                 className="object-cover"
-                priority
               />
             </div>
           </div>

@@ -247,10 +247,10 @@ export default function Page() {
             "
           >
             <Image
-              src="/logo.webp"
+              src="/optimized/logo.webp"
               alt="Ruveri Jewel Logo"
-              width={400}
-              height={200}
+              width={405}
+              height={61}
               priority
               className="w-full h-auto"
             />

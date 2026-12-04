@@ -1,4 +1,4 @@
-import { Inter } from 'next/font/google'
+import { Inter, Cinzel } from 'next/font/google'
 import Script from 'next/script'
 
 import './globals.css'
@@ -6,13 +6,17 @@ import './globals.css'
 import Navbar1 from "./nopage/components/navbar1"
 import Navbar2 from "./nopage/components/navbar2"
 import Footer from './nopage/components/footer'
-import Headline from "./nopage/components/headline"
-import Bottom from "./nopage/components/bottom"
 
 import { CartProvider } from './nopage/context/CartContext'
 import CartNotification from './nopage/components/CartNotification'
 
-const inter = Inter({ subsets: ['latin'] })
+const inter = Inter({ subsets: ['latin'], display: 'swap' })
+const cinzel = Cinzel({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
+  variable: '--font-cinzel',
+})
 
 export const metadata = {
   metadataBase: new URL('https://ruverijewel.com'),
@@ -60,16 +64,16 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="bg-[#FFF5F5] ci">
+    <html lang="en" className={`bg-[#FFF5F5] ci ${cinzel.variable}`}>
       <body className={inter.className}>
 
         {/* Google Ads Google Tag */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=AW-17274749876"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
 
-        <Script id="google-ads-tag" strategy="afterInteractive">
+        <Script id="google-ads-tag" strategy="lazyOnload">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}

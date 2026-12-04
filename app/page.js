@@ -1,11 +1,12 @@
+import dynamic from "next/dynamic";
 import Home1 from "./nopage/home/home1";
-import Sale from "./nopage/home/home1a";
 import Home2 from "./nopage/home/home2";
 import Home3 from "./nopage/home/home3";
-import Home4 from "./nopage/home/home4";
-import Home5 from "./nopage/home/home5";
-import Home6 from "./nopage/home/home6";
-import Home7 from "./nopage/home/home7";
+
+const Home4 = dynamic(() => import("./nopage/home/home4"));
+const Home5 = dynamic(() => import("./nopage/home/home5"));
+const Home6 = dynamic(() => import("./nopage/home/home6"));
+const Home7 = dynamic(() => import("./nopage/home/home7"));
 
 export const metadata = {
   title: "Ruveri Jewel | Fine Gold, Lab-Grown Diamond & 925 Silver Jewelry",

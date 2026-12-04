@@ -25,7 +25,7 @@ export default function Home() {
         }}
       >
         <Image
-          src="/jewelry/h12.JPG"
+          src="/optimized/h12.webp"
           alt="Ruveri Jewel fine gold and diamond jewelry showcase"
           fill
           priority

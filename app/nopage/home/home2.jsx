@@ -54,9 +54,10 @@ export default function CategoryBanner() {
           viewport={{ once: true, amount: 0.4 }}
         >
           <Image
-            src="/jewelry/h2.JPG"
+            src="/optimized/h2.webp"
             alt="Engagement Rings"
             fill
+            sizes="50vw"
             className="object-cover"
           />
         </motion.div>
@@ -87,9 +88,10 @@ export default function CategoryBanner() {
           viewport={{ once: true, amount: 0.4 }}
         >
           <Image
-            src="/jewelry/h3.JPG"
+            src="/optimized/h3.webp"
             alt="Diamond Earrings"
             fill
+            sizes="50vw"
             className="object-cover"
           />
         </motion.div>

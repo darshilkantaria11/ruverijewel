@@ -13,7 +13,7 @@ export default function JewelryEditorialOverlap() {
                     src="/backimg.webp"
                     alt="Custom Jewelry"
                     fill
-                    priority
+                    sizes="100vw"
                     className="object-cover"
                 />
 
@@ -28,9 +28,9 @@ export default function JewelryEditorialOverlap() {
                         transition={{ duration: 0.9 }}
                         className="max-w-3xl text-white"
                     >
-                        <h1 className="text-[24px] md:text-[44px] font-light tracking-wide text-white">
+                        <h2 className="text-[24px] md:text-[44px] font-light tracking-wide text-white">
                             Explore Our Men&apos;s Collection
-                        </h1>
+                        </h2>
 
                         <p className="mt-4 text-[12px] sm:text-base text-white/90 leading-relaxed">
                             Discover bold and sophisticated pieces designed exclusively for men.
@@ -61,9 +61,10 @@ export default function JewelryEditorialOverlap() {
                             className="relative aspect-square"
                         >
                             <Image
-                                src="/jewelry/h4.JPG"
+                                src="/optimized/h4.webp"
                                 alt="Bangles"
                                 fill
+                                sizes="(max-width: 768px) 100vw, 512px"
                                 className="object-cover"
                             />
 
@@ -90,9 +91,10 @@ export default function JewelryEditorialOverlap() {
                             className="relative aspect-square"
                         >
                             <Image
-                                src="/jewelry/h5.JPG"
+                                src="/optimized/h5.webp"
                                 alt="Bracelets"
                                 fill
+                                sizes="(max-width: 768px) 100vw, 512px"
                                 className="object-cover"
                             />
 

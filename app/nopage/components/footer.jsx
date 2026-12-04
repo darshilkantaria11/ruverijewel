@@ -59,10 +59,10 @@ export default function LuxuryFooter() {
             <div className="pt-2">
               <Link href="/" aria-label="Ruveri Jewel Home">
                 <Image
-                  src="/logo.webp"
+                  src="/optimized/logo.webp"
                   alt="Ruveri Jewel Logo"
-                  width={500}
-                  height={60}
+                  width={405}
+                  height={61}
                   className="object-contain"
                 />
               </Link>

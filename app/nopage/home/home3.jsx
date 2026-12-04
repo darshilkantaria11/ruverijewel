@@ -5,24 +5,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 
-import RingImg from "@/public/ring.jpeg";
-import BanglesImg from "@/public/jewelry/bangles.jpg";
-import BraceletsImg from "@/public/jewelry/bracelets.jpg";
-import ChainsImg from "@/public/jewelry/chains.jpg";
-import EarringsImg from "@/public/earings.jpeg";
-import NecklaceImg from "@/public/jewelry/necklace.jpg";
-import PendentsImg from "@/public/pendant.jpeg";
-import MenCollectionImg from "@/public/jewelry/men-collection.jpg";
-
 const items = [
-  { name: "Rings", img: RingImg, href: "/rings" },
-  { name: "Bangles", img: BanglesImg, href: "/bangles" },
-  { name: "Bracelets", img: BraceletsImg, href: "/bracelets" },
-  { name: "Chains", img: ChainsImg, href: "/chains" },
-  { name: "Earrings", img: EarringsImg, href: "/earrings" },
-  { name: "Necklace", img: NecklaceImg, href: "/necklace" },
-  { name: "Pendents", img: PendentsImg, href: "/pendents" },
-  { name: "Men Collection", img: MenCollectionImg, href: "/mencollections" },
+  { name: "Rings", img: "/optimized/cat-rings.webp", href: "/rings" },
+  { name: "Bangles", img: "/optimized/cat-bangles.webp", href: "/bangles" },
+  { name: "Bracelets", img: "/optimized/cat-bracelets.webp", href: "/bracelets" },
+  { name: "Chains", img: "/optimized/cat-chains.webp", href: "/chains" },
+  { name: "Earrings", img: "/optimized/cat-earrings.webp", href: "/earrings" },
+  { name: "Necklace", img: "/optimized/cat-necklace.webp", href: "/necklace" },
+  { name: "Pendents", img: "/optimized/cat-pendants.webp", href: "/pendents" },
+  { name: "Men Collection", img: "/optimized/cat-men.webp", href: "/mencollections" },
 ];
 
 const loopItems = [...items, ...items];
@@ -83,8 +74,6 @@ export default function JewelryAutoSlider() {
                 fill
                 sizes="(max-width: 640px) 240px, (max-width: 768px) 280px, 320px"
                 className="object-cover"
-                priority={index < 3}
-                quality={100}
               />
 
               <span
