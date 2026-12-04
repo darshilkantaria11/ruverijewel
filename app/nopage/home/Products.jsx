@@ -24,22 +24,67 @@ const ProductSkeleton = () => (
 const imageCache = new Set();
 
 const CachedImage = ({ src, alt, className }) => {
-  const [loaded, setLoaded] = useState(() => imageCache.has(src));
+  const imgRef = useRef(null);
+  const [loaded, setLoaded] = useState(() => Boolean(src) && imageCache.has(src));
+  const [errored, setErrored] = useState(() => !src);
+
+  useEffect(() => {
+    if (!src) {
+      setLoaded(false);
+      setErrored(true);
+      return;
+    }
+
+    if (imageCache.has(src)) {
+      setLoaded(true);
+      setErrored(false);
+      return;
+    }
+
+    setLoaded(false);
+    setErrored(false);
+
+    const img = imgRef.current;
+    if (img && img.complete) {
+      if (img.naturalWidth > 0) {
+        imageCache.add(src);
+        setLoaded(true);
+      } else {
+        setErrored(true);
+      }
+    }
+  }, [src]);
 
   const handleLoad = useCallback(() => {
-    imageCache.add(src);
+    if (src) imageCache.add(src);
     setLoaded(true);
+    setErrored(false);
   }, [src]);
+
+  const handleError = useCallback(() => {
+    setErrored(true);
+    setLoaded(false);
+  }, []);
+
+  if (errored) {
+    return (
+      <div className="absolute inset-0 w-full h-full bg-gray-100 flex items-center justify-center text-xs text-gray-400">
+        Image unavailable
+      </div>
+    );
+  }
 
   return (
     <>
       {!loaded && <Skeleton className="absolute inset-0 w-full h-full" />}
       <img
+        ref={imgRef}
         src={src}
         alt={alt}
         className={className}
         data-loaded={loaded ? "true" : "false"}
         onLoad={handleLoad}
+        onError={handleError}
         loading="lazy"
         decoding="async"
       />
