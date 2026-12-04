@@ -1,6 +1,13 @@
 # *
 User-agent: *
 Allow: /
+Disallow: /cart
+Disallow: /checkout
+Disallow: /my-orders
+Disallow: /wishlist
+Disallow: /thank-you
+Disallow: /search
+Disallow: /api/
 
 # Host
 Host: https://ruverijewel.com

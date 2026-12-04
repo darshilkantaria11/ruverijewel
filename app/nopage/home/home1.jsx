@@ -5,47 +5,34 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 
 export default function Home() {
-  const [show, setShow] = useState(false);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setShow(true);
-    }, 2000); // 2 sec delay
-
-    return () => clearTimeout(timer);
-  }, []);
-
   return (
-    <div className="relative w-screen h-[60vh] lg:h-[80vh] overflow-hidden bg-back">
-      <AnimatePresence>
-        {show && (
-          <motion.div
-            className="absolute inset-0"
-            initial={{
-              opacity: 0,
-              y: "100%",
-              scale: 1.25,
-            }}
-            animate={{
-              opacity: 1,
-              y: "0%",
-              scale: 1,
-            }}
-            transition={{
-              duration: 1.8,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-          >
-            <Image
-              src="/jewelry/h12.JPG"
-              alt="Full Screen Image"
-              fill
-              priority
-              className="object-cover object-bottom" 
-            />
-          </motion.div>
-        )}
-      </AnimatePresence>
+    <div className="relative w-full h-[60vh] lg:h-[80vh] overflow-hidden bg-back">
+      <motion.div
+        className="absolute inset-0"
+        initial={{
+          opacity: 0,
+          y: "100%",
+          scale: 1.25,
+        }}
+        animate={{
+          opacity: 1,
+          y: "0%",
+          scale: 1,
+        }}
+        transition={{
+          duration: 1.2,
+          ease: [0.22, 1, 0.36, 1],
+        }}
+      >
+        <Image
+          src="/jewelry/h12.JPG"
+          alt="Ruveri Jewel fine gold and diamond jewelry showcase"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-bottom"
+        />
+      </motion.div>
     </div>
   );
 }

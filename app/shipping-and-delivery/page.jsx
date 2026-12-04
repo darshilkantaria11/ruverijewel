@@ -1,13 +1,15 @@
-// pages/shipping-and-delivery.tsx
-import Head from 'next/head';
+export const metadata = {
+  title: "Shipping & Delivery Policy",
+  description:
+    "Learn about Ruveri Jewel's order processing times, delivery timelines, and shipping details.",
+  alternates: {
+    canonical: "https://ruverijewel.com/shipping-and-delivery",
+  },
+};
 
 export default function ShippingAndDelivery() {
   return (
     <>
-      <Head>
-        <title>Shipping & Delivery | Erroneous Gold</title>
-        <meta name="description" content="Get details about how Erroneous Gold ships your personalized jewelry." />
-      </Head>
       <div className="min-h-screen bg-white text-black px-6 py-12 max-w-4xl mx-auto">
         <h1 className="text-4xl font-bold text-center text-c4 mb-8">Shipping & Delivery</h1>
 

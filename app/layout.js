@@ -15,8 +15,47 @@ import CartNotification from './nopage/components/CartNotification'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata = {
-  title: 'Ruveri Jewel',
-  description: 'A Jewelry company',
+  metadataBase: new URL('https://ruverijewel.com'),
+  title: {
+    default: 'Ruveri Jewel | Fine Gold, Diamond & 925 Silver Jewelry',
+    template: '%s | Ruveri Jewel',
+  },
+  description:
+    'Discover timeless fine jewelry at Ruveri Jewel. Shop 9K, 14K, 18K gold, lab-grown diamond, and 925 silver rings, bracelets, bangles, earrings, necklaces, and pendants.',
+  alternates: {
+    canonical: 'https://ruverijewel.com',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: 'https://ruverijewel.com',
+    siteName: 'Ruveri Jewel',
+    title: 'Ruveri Jewel | Fine Gold, Diamond & 925 Silver Jewelry',
+    description:
+      'Discover timeless fine jewelry at Ruveri Jewel. Shop 9K, 14K, 18K gold, lab-grown diamond, and 925 silver jewelry.',
+    images: [
+      {
+        url: '/logo1.png',
+        width: 1200,
+        height: 630,
+        alt: 'Ruveri Jewel - Timeless Fine Jewelry',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Ruveri Jewel | Fine Gold, Diamond & 925 Silver Jewelry',
+    description:
+      'Discover timeless fine jewelry at Ruveri Jewel. Shop gold, lab-grown diamond, and 925 silver jewelry.',
+    images: ['/logo1.png'],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  icons: {
+    icon: '/favicon.ico',
+  },
 }
 
 export default function RootLayout({ children }) {

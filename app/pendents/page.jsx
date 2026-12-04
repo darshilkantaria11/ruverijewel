@@ -1,4 +1,5 @@
 import Products from "../nopage/home/Products";
+import CollectionJsonLd from "../nopage/components/CollectionJsonLd";
 
 export const metadata = {
   title: "Gold, Silver & Diamond Pendants for Women | Ruveri Jewel",
@@ -18,7 +19,7 @@ export const metadata = {
     "Ruveri Jewel"
   ],
 
-  logo1Graph: {
+  openGraph: {
     title: "Luxury Gold, Silver & Diamond Pendants | Ruveri Jewel",
     description:
       "Explore the premium pendant collection at Ruveri Jewel. Beautifully crafted gold, silver, and diamond pendants designed for everyday elegance and special occasions.",
@@ -51,6 +52,7 @@ export const metadata = {
 export default function Home() {
   return (
     <>
+      <CollectionJsonLd slug="pendents" title="Pendants" description={metadata.description} />
       <Products
         category="pendents"
         title="Pendants"

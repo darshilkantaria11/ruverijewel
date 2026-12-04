@@ -1,4 +1,13 @@
 
+export const metadata = {
+  title: "Contact Us",
+  description:
+    "Get in touch with Ruveri Jewel for jewelry inquiries, custom sizing, or order support.",
+  alternates: {
+    canonical: "https://ruverijewel.com/contact-us",
+  },
+};
+
 export default function ContactPage() {
   return (
     <main className="bg-[#0e0c0a] text-[#f0ebe3] min-h-screen">

@@ -1,13 +1,15 @@
-// pages/cancellation-and-refund.tsx
-import Head from 'next/head';
+export const metadata = {
+  title: "Cancellation & Refund Policy",
+  description:
+    "Read Ruveri Jewel's cancellation and refund policy for made-to-order and personalized jewelry.",
+  alternates: {
+    canonical: "https://ruverijewel.com/cancellation-and-refund",
+  },
+};
 
 export default function CancellationAndRefund() {
   return (
     <>
-      <Head>
-        <title>Cancellation & Refund | Erroneous Gold</title>
-        <meta name="description" content="Learn about our cancellation and refund policies at Erroneous Gold." />
-      </Head>
       <div className="min-h-screen bg-white text-black px-6 py-12 max-w-4xl mx-auto">
         <h1 className="text-4xl font-bold text-center text-c4 mb-8">Cancellation & Refund Policy</h1>
 

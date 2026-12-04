@@ -1,9 +1,12 @@
 import Link from "next/link";
 
 export const metadata = {
-  title: "Ruveri — Your Personal Jeweller",
+  title: "About Ruveri Jewel — Your Personal Jeweller",
   description:
     "Ruveri is a personal jeweller that transforms individual stories into timeless jewellery pieces. Every design is carefully crafted to reflect the personality, style, and emotions of the wearer.",
+  alternates: {
+    canonical: "https://ruverijewel.com/about-us",
+  },
 };
 
 export default function AboutPage() {

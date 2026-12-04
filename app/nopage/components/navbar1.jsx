@@ -70,6 +70,9 @@ function CurrencyDropdown({ selected, onChange }) {
     <div ref={ref} className="relative">
       {/* Trigger button */}
       <button
+        type="button"
+        aria-label="Select currency"
+        aria-expanded={open}
         onClick={() => { setOpen((v) => !v); setSearch(""); }}
         className="
           flex items-center gap-1.5
@@ -192,7 +195,7 @@ export default function Page() {
         <CurrencyDropdown selected={currency} onChange={handleCurrencyChange} />
       </div>
 
-      <div className="mt-4 mb-4 lg:mb-0 flex flex-col items-center justify-center gap-2 px-4">
+      <div className="pt-8 sm:pt-2 mt-4 mb-4 lg:mb-0 flex flex-col items-center justify-center gap-2 px-4">
 
         {/* Tagline – Letter by Letter */}
         <motion.p
@@ -245,7 +248,7 @@ export default function Page() {
           >
             <Image
               src="/logo.webp"
-              alt="Jewelry Brand Logo"
+              alt="Ruveri Jewel Logo"
               width={400}
               height={200}
               priority

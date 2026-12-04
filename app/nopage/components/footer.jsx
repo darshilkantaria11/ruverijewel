@@ -9,13 +9,12 @@ import {
 
 export default function LuxuryFooter() {
   return (
-    <section className="relative w-full h-[90vh] md:h-[50vh] ci">
+    <footer className="relative w-full h-[90vh] md:h-[50vh] ci overflow-hidden">
       {/* Background Image */}
       <Image
         src="/footer.webp"
-        alt="Luxury Jewelry"
+        alt=""
         fill
-        priority
         className="object-cover"
       />
 
@@ -35,9 +34,11 @@ export default function LuxuryFooter() {
               <Link
                 href="https://www.instagram.com/ruveri_jewel?igsh=MTUyYms5aWR0aTVleg%3D%3D&utm_source=qr"
                 target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Ruveri Jewel on Instagram"
                 className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-black transition"
               >
-                <Instagram size={18} />
+                <Instagram size={18} aria-hidden="true" />
               </Link>
 
             
@@ -45,19 +46,21 @@ export default function LuxuryFooter() {
               <Link
                 href="https://www.facebook.com/profile.php?id=61573927306902&rdid=mRhsyzyKydqGunQk&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1Y5FLCUFcq%2F%3Fref%3D1#"
                 target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Ruveri Jewel on Facebook"
                 className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-black transition"
               >
-                <Facebook size={18} />
+                <Facebook size={18} aria-hidden="true" />
               </Link>
 
             </div>
 
             {/* Logo Image (Clickable to Home) */}
             <div className="pt-2">
-              <Link href="/">
+              <Link href="/" aria-label="Ruveri Jewel Home">
                 <Image
                   src="/logo.webp"
-                  alt="Brand Logo"
+                  alt="Ruveri Jewel Logo"
                   width={500}
                   height={60}
                   className="object-contain"
@@ -71,9 +74,9 @@ export default function LuxuryFooter() {
 
             {/* Customer Care */}
             <div>
-              <h4 className="mb-4 uppercase tracking-widest text-md opacity-80">
+              <h2 className="mb-4 uppercase tracking-widest text-md opacity-80">
                 Customer Care
-              </h4>
+              </h2>
 
               <ul className="space-y-3 text-sm opacity-90">
 
@@ -107,9 +110,9 @@ export default function LuxuryFooter() {
 
             {/* Information */}
             <div>
-              <h4 className="mb-4 uppercase tracking-widest text-md opacity-80">
+              <h2 className="mb-4 uppercase tracking-widest text-md opacity-80">
                 Information
-              </h4>
+              </h2>
 
               <ul className="space-y-3 text-sm opacity-90">
 
@@ -138,6 +141,6 @@ export default function LuxuryFooter() {
 
         </div>
       </div>
-    </section>
+    </footer>
   );
 }

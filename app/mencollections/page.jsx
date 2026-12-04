@@ -1,4 +1,5 @@
 import Products from "../nopage/home/Products";
+import CollectionJsonLd from "../nopage/components/CollectionJsonLd";
 
 export const metadata = {
   title: "Men’s Gold, Silver & Diamond Jewelry | Ruveri Jewel",
@@ -21,11 +22,11 @@ export const metadata = {
     title: "Luxury Men’s Jewelry Collection | Ruveri Jewel",
     description:
       "Shop elegant men’s gold, silver, and diamond jewelry from Ruveri Jewel. Discover premium rings, chains, and bracelets designed for modern style.",
-    url: "https://ruverijewel.com/mens-collection",
+    url: "https://ruverijewel.com/mencollections",
     siteName: "Ruveri Jewel",
     images: [
       {
-        url: "https://ruverijewel.com/open.png",
+        url: "https://ruverijewel.com/logo1.png",
         width: 1200,
         height: 630,
         alt: "Men’s Jewelry Collection by Ruveri Jewel",
@@ -39,17 +40,18 @@ export const metadata = {
     title: "Designer Men’s Gold, Silver & Diamond Jewelry | Ruveri Jewel",
     description:
       "Discover stylish jewelry for men at Ruveri Jewel. Shop premium rings, chains, and bracelets crafted with precision and luxury.",
-    images: ["https://ruverijewel.com/open.png"],
+    images: ["https://ruverijewel.com/logo1.png"],
   },
 
   alternates: {
-    canonical: "https://ruverijewel.com/mens-collection",
+    canonical: "https://ruverijewel.com/mencollections",
   },
 };
 
 export default function Home() {
   return (
     <>
+      <CollectionJsonLd slug="mencollections" title="Men Collections" description={metadata.description} />
       <Products category="mencollections" title="Men Collections" />
     </>
   );

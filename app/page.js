@@ -6,56 +6,82 @@ import Home4 from "./nopage/home/home4";
 import Home5 from "./nopage/home/home5";
 import Home6 from "./nopage/home/home6";
 import Home7 from "./nopage/home/home7";
-// import Products from "./nopage/home/Products";
 
-// export const metadata = {
-//   title: "Personalized Name Jewelry – Custom Necklaces, Pendants & Keychains | Erroneous Gold",
-//   description:
-//     "Shop custom-made name jewelry at Erroneous Gold. Discover personalized name necklaces, couple pendants, designer keychains, and more – handcrafted with love and elegance.",
-//   keywords: [
-//     "personalized jewelry",
-//     "custom name necklace",
-//     "name pendant",
-//     "couple necklace",
-//     "custom keychain",
-//     "personalized rakhi",
-//     "engraved jewelry",
-//     "name jewelry india",
-//     "erroneous gold",
-//   ],
-//   openGraph: {
-//     title: "Erroneous Gold – Personalized Name Jewelry Store",
-//     description:
-//       "Design your own name jewelry with Erroneous Gold. From name necklaces to keychains and pendants – all personalized just for you.",
-//     url: "https://erroneousgold.com",
-//     siteName: "Erroneous Gold",
-//     images: [
-//       {
-//         url: "https://erroneousgold.com/open.png", // replace with actual OG image URL
-//         width: 1200,
-//         height: 630,
-//         alt: "Personalized Name Jewelry – Erroneous Gold",
-//       },
-//     ],
-//     locale: "en_IN",
-//     type: "website",
-//   },
-//   twitter: {
-//     card: "summary_large_image",
-//     title: "Erroneous Gold – Personalized Jewelry Store",
-//     description:
-//       "Create your own name jewelry – necklaces, keychains, and pendants handcrafted with precision and love.",
-//     images: ["https://erroneousgold.com/open.png"], // same OG image
-//   },
-//   alternates: {
-//     canonical: "https://erroneousgold.com",
+export const metadata = {
+  title: "Ruveri Jewel | Fine Gold, Lab-Grown Diamond & 925 Silver Jewelry",
+  description:
+    "Shop timeless fine jewelry at Ruveri Jewel. Explore 9K, 14K, 18K gold, lab-grown diamond, and 925 silver rings, bangles, bracelets, earrings, necklaces, and pendants.",
+  alternates: {
+    canonical: "https://ruverijewel.com",
+  },
+  openGraph: {
+    title: "Ruveri Jewel | Fine Gold, Lab-Grown Diamond & 925 Silver Jewelry",
+    description:
+      "Shop timeless fine jewelry at Ruveri Jewel — rings, bangles, bracelets, earrings, necklaces, and pendants.",
+    url: "https://ruverijewel.com",
+    siteName: "Ruveri Jewel",
+    images: [
+      {
+        url: "https://ruverijewel.com/logo1.png",
+        width: 1200,
+        height: 630,
+        alt: "Ruveri Jewel - Timeless Fine Jewelry",
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Ruveri Jewel | Fine Gold, Lab-Grown Diamond & 925 Silver Jewelry",
+    description:
+      "Shop timeless fine jewelry at Ruveri Jewel — gold, lab-grown diamond, and 925 silver jewelry.",
+    images: ["https://ruverijewel.com/logo1.png"],
+  },
+};
 
-//   },
-// };
+const homeJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ruverijewel.com/#organization",
+      name: "Ruveri Jewel",
+      url: "https://ruverijewel.com",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://ruverijewel.com/logo1.png",
+      },
+      sameAs: [
+        "https://www.instagram.com/ruveri_jewel",
+        "https://www.facebook.com/profile.php?id=61573927306902",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://ruverijewel.com/#website",
+      url: "https://ruverijewel.com",
+      name: "Ruveri Jewel",
+      publisher: { "@id": "https://ruverijewel.com/#organization" },
+      potentialAction: {
+        "@type": "SearchAction",
+        target: "https://ruverijewel.com/search/{search_term_string}",
+        "query-input": "required name=search_term_string",
+      },
+    },
+  ],
+};
 
 export default function Home() {
   return (
-    <>
+    <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }}
+      />
+      <h1 className="sr-only">
+        Ruveri Jewel — Fine Gold, Lab-Grown Diamond and 925 Silver Jewelry
+      </h1>
       {/* <Sale /> */}
       <Home1 />
       <Home2 />
@@ -64,7 +90,6 @@ export default function Home() {
       <Home5 />
       <Home6 />
       <Home7 />
-
-    </>
+    </main>
   );
 }

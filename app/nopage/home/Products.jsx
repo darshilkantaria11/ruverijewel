@@ -349,32 +349,28 @@ export default function Products({ category, title }) {
         }
       `}</style>
 
-      <div className="container mx-auto px-6">
+      <div className="container mx-auto px-4 sm:px-6">
 
         {/* ── Header ── */}
         <div className="mb-8">
+          <nav aria-label="Breadcrumb" className="text-xs text-gray-500 mb-2 flex items-center gap-1.5">
+            <Link href="/" className="hover:text-black transition-colors">Home</Link>
+            <span aria-hidden="true">/</span>
+            <span className="text-gray-800 font-medium">{title}</span>
+          </nav>
+
           {title && (
             <motion.h1
-              className="hidden md:flex text-2xl md:text-4xl font-bold justify-left items-center text-black tracking-wide"
-              initial={{ opacity: 0, y: -50 }}
+              className="text-2xl md:text-4xl font-bold text-black tracking-wide mb-2"
+              initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.6 }}
             >
               {title}
             </motion.h1>
           )}
 
           <div className="flex flex-row justify-between items-center mb-4">
-            {title && (
-              <motion.h1
-                className="md:hidden text-2xl md:text-4xl font-bold text-black tracking-wide"
-                initial={{ opacity: 0, y: -50 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8 }}
-              >
-                {title}
-              </motion.h1>
-            )}
 
             {/* Purity pills — desktop */}
             {!loading && (
@@ -401,6 +397,9 @@ export default function Products({ category, title }) {
               <div className="flex justify-end md:justify-normal">
                 <div className="relative" ref={filterRef}>
                   <button
+                    type="button"
+                    aria-expanded={isFilterOpen}
+                    aria-haspopup="listbox"
                     onClick={() => setIsFilterOpen(!isFilterOpen)}
                     className="flex items-center gap-2 bg-white text-black px-4 py-2 rounded-lg border border-gray-300 hover:bg-gray-50 transition-colors shadow-sm"
                   >
@@ -512,7 +511,7 @@ export default function Products({ category, title }) {
         {/* ── Product grid ── */}
         {displayProducts.length > 0 && (
           <motion.div
-            className="grid gap-6 grid-cols-2 md:grid-cols-4"
+            className="grid gap-3 sm:gap-6 grid-cols-2 md:grid-cols-4"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.4 }}
@@ -533,6 +532,8 @@ export default function Products({ category, title }) {
                   whileTap={{ scale: 0.98 }}
                 >
                   <button
+                    type="button"
+                    aria-label={isInWishlist ? `Remove ${product.productName} from wishlist` : `Add ${product.productName} to wishlist`}
                     onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggleWishlist(product._id); }}
                     className="absolute top-2 right-2 z-10 p-2 bg-back rounded-full backdrop-blur-sm"
                   >
